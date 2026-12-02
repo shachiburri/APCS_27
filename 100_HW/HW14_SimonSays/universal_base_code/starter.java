@@ -1,7 +1,7 @@
 /*
- *	Author:
- *  Date:
- * 	Collaborator(s): 
+ *	Author: David Neder
+ *  Date: 11/22/26
+ * 	Collaborator(s): -
 */
 
 import java.util.*;
@@ -24,12 +24,12 @@ class starter {
         */
 
         //  Given the Colors class, use the following method calls to help this program.
-        Colors.print("Test 1");         // This prints out the value given without a new line   
-        Colors.println("Test 2");       // This prints out the value given then a new line
-        Colors.print("Test 3", "BRIGHT_Red");       // 2 String parameters: Value, Color of text
-        Colors.println("Test 4", "BRIGHT_Red");     // 2 String parameters: Value, Color of text WITH a new line after
-        Colors.print("Test 5", "BRIGHT_Red", "BG_Blue");         // 3 String parameters: Value, Color of text, Color of background
-        Colors.println("Test 6", "BRIGHT_Red", "BG_Blue");       // 3 String parameters: Value, Color of text, Color of background WITH a new line after
+        // Colors.print("Test 1");         // This prints out the value given without a new line   
+        // Colors.println("Test 2");       // This prints out the value given then a new line
+        // Colors.print("Test 3", "BRIGHT_Red");       // 2 String parameters: Value, Color of text
+        // Colors.println("Test 4", "BRIGHT_Red");     // 2 String parameters: Value, Color of text WITH a new line after
+        // Colors.print("Test 5", "BRIGHT_Red", "BG_Blue");         // 3 String parameters: Value, Color of text, Color of background
+        // Colors.println("Test 6", "BRIGHT_Red", "BG_Blue");       // 3 String parameters: Value, Color of text, Color of background WITH a new line after
         // Notice: for the colors, you must concatenate "BRIGHT_" or "BG_" to the input parameter to get the bright or background versions of the colors.
 
         // Feel free to comment out the test code above when you start your assignment
@@ -56,7 +56,38 @@ class starter {
                     - If they lost, print out the correct series of colors and end the game
                     - If they won, start a new round with one more word (start back at step 1)
             */
-
+            int round = 1;
+            boolean playing = true;
+            while(playing){
+                String[] words = new String[round];
+                System.out.println("Round " + round);
+                for(int i = 0; i < round; i++){
+                    words[i] = getColorWord();
+                    System.out.println(words[i]);
+                }
+                System.out.println("Memorize the words!");
+                delay(5);
+                for(int i = 0; i < 30; i++){
+                    System.out.println();
+                }
+                System.out.println("Enter the words in order, one per line:");
+                boolean correct = true;
+                for(int i = 0; i < round; i++){
+                    String answer = sc.nextLine();
+                    if(!answer.equalsIgnoreCase(words[i])){
+                        correct = false;
+                    }
+                }
+                if(correct){
+                    System.out.println("Correct! Next round!");
+                    round++;
+                }
+                else{
+                    System.out.println("Game over! The correct words were:");
+                    printArray(words);
+                    playing = false;
+                }
+            }
 
         }
         else if(diff == 2){
@@ -68,7 +99,51 @@ class starter {
                     The user must type in the colors in the correct order by either text or text color
                     Both the text words and the text colors should be stored to be checked later
             */
-
+            int round = 1;
+            boolean playing = true;
+            while(playing){
+                String[] words = new String[round];
+                String[] textColors = new String[round];
+                System.out.println("Round " + round);
+                for(int i = 0; i < round; i++){
+                    words[i] = getColorWord();
+                    textColors[i] = getColorWord();
+                    Colors.println(words[i], "BRIGHT_" + textColors[i]);
+                }
+                System.out.println("Memorize the words and text colors!");
+                delay(5);
+                for(int i = 0; i < 30; i++){
+                    System.out.println();
+                }
+                int question = (int)(Math.random()*2);
+                String[] answers = words;
+                if(question == 0){
+                    System.out.println("Enter the words in order, one per line:");
+                }
+                else{
+                    answers = textColors;
+                    System.out.println("Enter the text colors in order, one per line:");
+                }
+                boolean correct = true;
+                for(int i = 0; i < round; i++){
+                    String answer = sc.nextLine();
+                    if(!answer.equalsIgnoreCase(answers[i])){
+                        correct = false;
+                    }
+                }
+                if(correct){
+                    System.out.println("Correct! Next round!");
+                    round++;
+                }
+                else{
+                    System.out.println("Game over!");
+                    System.out.print("Words: ");
+                    printArray(words);
+                    System.out.print("Text colors: ");
+                    printArray(textColors);
+                    playing = false;
+                }
+            }
 
         }
         else if(diff == 3){
@@ -80,7 +155,62 @@ class starter {
                     The user must type in the colors in the correct order
                     All of the text words, the text colors and the background colors should be stored to be checked later
             */
-        
+            int round = 1;
+            boolean playing = true;
+            while(playing){
+                String[] words = new String[round];
+                String[] textColors = new String[round];
+                String[] backgrounds = new String[round];
+                System.out.println("Round " + round);
+                for(int i = 0; i < round; i++){
+                    words[i] = getColorWord();
+                    textColors[i] = getColorWord();
+                    backgrounds[i] = getColorWord();
+                    while(backgrounds[i].equals(textColors[i])){
+                        backgrounds[i] = getColorWord();
+                    }
+                    Colors.println(words[i], "BRIGHT_" + textColors[i], "BG_" + backgrounds[i]);
+                }
+                System.out.println("Memorize the words, text colors, and backgrounds!");
+                delay(5);
+                for(int i = 0; i < 30; i++){
+                    System.out.println();
+                }
+                int question = (int)(Math.random()*3);
+                String[] answers = words;
+                if(question == 0){
+                    System.out.println("Enter the words in order, one per line:");
+                }
+                else if(question == 1){
+                    answers = textColors;
+                    System.out.println("Enter the text colors in order, one per line:");
+                }
+                else{
+                    answers = backgrounds;
+                    System.out.println("Enter the background colors in order, one per line:");
+                }
+                boolean correct = true;
+                for(int i = 0; i < round; i++){
+                    String answer = sc.nextLine();
+                    if(!answer.equalsIgnoreCase(answers[i])){
+                        correct = false;
+                    }
+                }
+                if(correct){
+                    System.out.println("Correct! Next round!");
+                    round++;
+                }
+                else{
+                    System.out.println("Game over!");
+                    System.out.print("Words: ");
+                    printArray(words);
+                    System.out.print("Text colors: ");
+                    printArray(textColors);
+                    System.out.print("Background colors: ");
+                    printArray(backgrounds);
+                    playing = false;
+                }
+            }
 
         }
         else {
