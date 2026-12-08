@@ -1,19 +1,18 @@
 /*
- *	Author:  
- *  Date: 
+ *	Author: David Neder
+ *  Date: 12/2/26
 */
 
-import pkg.*;
 import java.util.Scanner;
-import java.util.Random;
-
 
 class starter {
 	public static void main(String args[]) {
-		// Your code goes below here
-		BaseClass test = new BaseClass();
-
-
-		
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter a word:");
+		String s = sc.nextLine();
+		System.out.println("Letter by letter:");
+		for (int i = 0; i < s.length(); i++) {
+			System.out.println(i + " " + s.substring(i,i+1));
+		}
 	}
 }
