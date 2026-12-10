@@ -30,6 +30,32 @@ class starter {
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
 
-		
+		int s1 = 0;
+        int s2 = 0;
+        int s3 = 0;
+        int sn = 0;
+        for (int j = 0; j < passwords.length; j++) {
+            boolean isLongEnough = false;
+            boolean hasSpecial = false;
+            if (passwords[j].length() >= 8) {
+                isLongEnough = true;
+            }
+            if (passwords[j].contains("!") || passwords[j].contains("@") || passwords[j].contains("#") || passwords[j].contains("$") || passwords[j].contains("%") || passwords[j].contains("^") || passwords[j].contains("&") || passwords[j].contains("*")) {
+                hasSpecial = true;
+            }
+            if (isLongEnough && hasSpecial) {
+                s3++;
+            } else if (isLongEnough) {
+                s1++;
+            } else if (hasSpecial) {
+                s2++;
+            } else {
+                sn++;
+            }
+        }
+        System.out.println("There are " + s1 + " passwords of strength 1 with 8 or more characters.");
+        System.out.println("There are " + s2 + " passwords of strength 2 with a special symbol.");
+        System.out.println("There are " + s3 + " passwords of strength 3 with both strength 1 and 2.");
+        System.out.println("There are " + sn + " passwords with no strength.");
 	}
 }
